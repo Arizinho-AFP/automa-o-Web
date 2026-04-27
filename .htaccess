@@ -1,0 +1,19 @@
+<IfModule mod_headers.c>
+    # Impede cache no navegador
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires 0
+</IfModule>
+
+# Desativa injeção de scripts de Analytics/Ads da hospedagem (se houver)
+php_value auto_append_file none
+php_value auto_prepend_file none
+
+# Garante que o servidor trate como API
+<Files "api.php">
+    # Tenta desativar filtros de segurança agressivos para este arquivo
+    <IfModule mod_security.c>
+        SecFilterEngine Off
+        SecFilterScanPOST Off
+    </IfModule>
+</Files>

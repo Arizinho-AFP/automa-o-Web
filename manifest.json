@@ -1,0 +1,22 @@
+{
+  "name": "Painel de Automação IASD",
+  "short_name": "Painel IASD",
+  "description": "Painel de controle da IASD Araruama.",
+  "start_url": "index.html",
+  "display": "fullscreen",
+  "background_color": "#003366",
+  "theme_color": "#003366",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "img/logo_192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/logo_512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

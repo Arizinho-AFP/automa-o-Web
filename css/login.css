@@ -1,0 +1,171 @@
+:root {
+    --iasd-blue: #003366;
+    --iasd-dark: #001a33;
+    --iasd-gold: #bda16b;
+    --iasd-gold-glow: #ebd5a0;
+    --glass-bg: rgba(0, 51, 102, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-color: #fff;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    /* Fundo Gradiente Radial: Cria um efeito de "luz de palco" ao centro */
+    /* background: radial-gradient(circle at center, var(--iasd-blue) 0%, var(--iasd-dark) 100%); */
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden; /* Evita barras de rolagem */
+}
+
+/* O Cartão de Login com efeito de Vidro */
+.login-container {
+    width: 100%;
+    max-width: 340px;
+    padding: 30px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    
+    /* Mágica do Glassmorphism */
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px); /* Desfoque do fundo */
+    -webkit-backdrop-filter: blur(12px);
+    /* border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); */
+    
+    /* Animação de entrada suave */
+    animation: slideUp 0.8s ease-out;
+}
+
+.login-container img {
+    max-width: 90px;
+    margin-bottom: 10px;
+    /* Sombra suave no logo */
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+
+h2 {
+    font-weight: 300;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    opacity: 0.9;
+    letter-spacing: 1px;
+}
+
+/* Visor do PIN */
+#pin-display {
+    width: 100%;
+    padding: 15px 0;
+    font-size: 3em; /* Bolinhas grandes */
+    line-height: 50px;
+    text-align: center;
+    height: 60px;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+    color: var(--iasd-gold);
+    
+    /* Efeito de brilho nas bolinhas do PIN */
+    text-shadow: 0 0 15px var(--iasd-gold);
+    
+    /* Remove a linha de baixo e adiciona um fundo sutil */
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Grelha do Teclado */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    justify-items: center;
+}
+
+/* Botões Numéricos */
+.keypad button {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1.8em;
+    font-weight: 300;
+    padding: 0;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Efeito ao passar o rato (PC) */
+.keypad button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Efeito ao clicar (Toque) */
+.keypad button:active {
+    transform: scale(0.90);
+    background-color: var(--iasd-gold);
+    box-shadow: 0 0 15px var(--iasd-gold);
+    border-color: var(--iasd-gold);
+}
+
+/* Botão Limpar (X ou Backspace) */
+.keypad .key-clear {
+    color: #ff6b6b; /* Vermelho suave */
+    font-size: 1.4em;
+    background-color: rgba(255, 0, 0, 0.05);
+}
+
+.keypad .key-clear:active {
+    background-color: #ff6b6b;
+    color: white;
+    box-shadow: 0 0 15px #ff6b6b;
+}
+
+/* Botão Entrar (Check ou Seta) */
+.keypad .key-submit {
+    background: linear-gradient(135deg, var(--iasd-gold), #8f784b);
+    color: white;
+    font-size: 1.4em;
+    border: none;
+}
+
+.keypad .key-submit:hover {
+    box-shadow: 0 0 20px rgba(189, 161, 107, 0.4);
+}
+
+.error-message {
+    margin-top: 20px;
+    color: #ff8a80;
+    font-weight: 500;
+    font-size: 0.9em;
+    /* min-height: 20px; */
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Animação de entrada */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
